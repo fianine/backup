@@ -1,0 +1,4 @@
+res://scenes/MainMenu.tscn
+res://autoload/Ads.gd
+res://autoload/Consent.gd
+res://scripts/Player.gd

@@ -1,0 +1,79 @@
+[gd_scene load_steps=8 format=3 uid="uid://jmcc2ejapan2"]
+
+[ext_resource type="Script" uid="uid://skmq2dw4dr18" path="res://Enemies/Scripts/ghul.gd" id="1_5y54j"]
+[ext_resource type="Texture2D" uid="uid://b1m7bhavux2nb" path="res://Enemies/Sprites/enemy_rpg.png" id="1_pm7me"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2ixmw"]
+
+[sub_resource type="Animation" id="Animation_k5srr"]
+resource_name = "Move"
+length = 0.6
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="Animation" id="Animation_pm7me"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x5hnn"]
+_data = {
+&"Move": SubResource("Animation_k5srr"),
+&"RESET": SubResource("Animation_pm7me")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ai11"]
+size = Vector2(24, 22)
+
+[node name="ghul" type="CharacterBody2D"]
+script = ExtResource("1_5y54j")
+damage = 0.5
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_pm7me")
+hframes = 5
+vframes = 5
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_2ixmw")
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_x5hnn")
+}
+autoplay = "Move"
+
+[node name="hitbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_1ai11")
+debug_color = Color(0.905691, 0.267513, 0.378259, 0.42)
+
+[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]

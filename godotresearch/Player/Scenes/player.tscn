@@ -1,0 +1,221 @@
+[gd_scene load_steps=13 format=3 uid="uid://2sjkkvd5bnq5"]
+
+[ext_resource type="Script" uid="uid://cslha3gqfylg3" path="res://Player/Script/player_controller.gd" id="2_onrkg"]
+[ext_resource type="Texture2D" uid="uid://dsog2rks72sqv" path="res://Player/Sprites/Movement.png" id="2_rg7kn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+size = Vector2(23, 17)
+
+[sub_resource type="Animation" id="Animation_hqtel"]
+resource_name = "Fall"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [16]
+}
+
+[sub_resource type="Animation" id="Animation_4flbx"]
+resource_name = "Idle"
+length = 0.5
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0101172),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [11, 12]
+}
+
+[sub_resource type="Animation" id="Animation_i3pqv"]
+resource_name = "Jump"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [16]
+}
+
+[sub_resource type="Animation" id="Animation_onrkg"]
+resource_name = "Move"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0101953, 0.0200391, 0.03, 0.04, 0.0500531, 0.0600141, 0.0700094, 0.0801266, 0.0901656, 0.100009),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [4, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+}
+
+[sub_resource type="Animation" id="Animation_sweqy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sword/sword_collider:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_rg7kn"]
+resource_name = "Sword"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.00120983, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [16, 18, 19, 17]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sword/sword_collider:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.000604913, 0.0998107, 0.202041, 0.301247),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, false, true]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"reset_states"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_52sos"]
+resource_name = "eirikr_run"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0100679, 0.0201357, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 2, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sweqy"]
+_data = {
+&"Fall": SubResource("Animation_hqtel"),
+&"Idle": SubResource("Animation_4flbx"),
+&"Jump": SubResource("Animation_i3pqv"),
+&"Move": SubResource("Animation_onrkg"),
+&"RESET": SubResource("Animation_sweqy"),
+&"Sword": SubResource("Animation_rg7kn"),
+&"eirikr_run": SubResource("Animation_52sos")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52sos"]
+size = Vector2(20, 30)
+
+[node name="player" type="CharacterBody2D" groups=["Player"]]
+collision_mask = 5
+safe_margin = 0.14
+script = ExtResource("2_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-4, -5)
+scale = Vector2(0.466667, 0.483516)
+texture = ExtResource("2_rg7kn")
+hframes = 11
+vframes = 2
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-3.5, -0.5)
+shape = SubResource("RectangleShape2D_onrkg")
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_sweqy")
+}
+
+[node name="raycast" type="Node2D" parent="."]
+light_mask = 2
+position = Vector2(-6, 0)
+
+[node name="left_ray" type="RayCast2D" parent="raycast"]
+target_position = Vector2(-15, 0)
+collision_mask = 2
+
+[node name="right_ray" type="RayCast2D" parent="raycast"]
+target_position = Vector2(20, 0)
+collision_mask = 2
+
+[node name="sword" type="Area2D" parent="." groups=["Sword"]]
+position = Vector2(-6, 0)
+collision_layer = 2
+collision_mask = 4
+
+[node name="sword_collider" type="CollisionShape2D" parent="sword"]
+position = Vector2(24, -7)
+shape = SubResource("RectangleShape2D_52sos")
+debug_color = Color(0.855264, 0.281493, 0.604152, 0.42)

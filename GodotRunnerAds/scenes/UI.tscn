@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/UI.gd" id="1"]
+
+[node name="UI" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+offset_right = 1080.0
+offset_bottom = 200.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+anchor_right = 1.0
+offset_right = 1080.0
+offset_bottom = 100.0
+alignment = 2
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/HBoxContainer"]
+text = "0"
+horizontal_alignment = 2[node name="ContinueDialog" type="AcceptDialog" parent="."]
+title = "Continue?"
+dialog_text = "Tonton iklan untuk lanjut"
+
+[node name="WatchAdButton" type="Button" parent="ContinueDialog"]
+text = "Tonton Iklan"

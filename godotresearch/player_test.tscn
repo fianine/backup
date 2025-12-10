@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgqy08n2jg8bs"]
+
+[ext_resource type="Script" uid="uid://b3f55jorfuofr" path="res://player_test.gd" id="1_e0b2u"]
+[ext_resource type="Texture2D" uid="uid://bdq0veijs6ebj" path="res://Parallax/Assets/plane.png" id="2_e0b2u"]
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_e0b2u")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.134167, 0.1395)
+texture = ExtResource("2_e0b2u")
+
+[node name="Camera2D" type="Camera2D" parent="."]
